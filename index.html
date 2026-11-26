@@ -1,0 +1,96 @@
+<html>
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <title>yea</title>
+        <style>
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                height: auto;
+                overflow: auto;
+                background-color: #F9FAFE;
+            }
+            img {
+                width: 100%;
+                height: auto;
+            }
+            div.name {
+                position: absolute;
+                width: 100%;
+                top: 200px;
+                text-align: center;
+                font-size: 3em;
+                color: #767676;
+                font-family: "Roboto", sans-serif;
+            }
+            div.fromto {
+                position: absolute;
+                width: 100%;
+                top: 945px;
+                text-align: center;
+                font-size: 2.8em;
+                color: #78A139;
+                font-family: "Roboto", sans-serif;
+                font-weight: bold;
+            }
+            div.confirmedat {
+                position: absolute;
+                width: 100%;
+                top: 1280px;
+                text-align: center;
+                font-size: 3.2em;
+                color: #383838;
+                font-family: "Roboto", sans-serif;
+                font-weight: bold;
+            }
+            div.bottom-image {
+                position: absolute;
+                width: 100%;
+                bottom: 0;
+            }
+        </style>
+        <script>
+            function padToTwoDigits(num) {
+                return num.toString().padStart(2, '0');
+            }
+
+            const date = new Date();
+            const hourFrom = `${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}`;
+            const hourTo = `${padToTwoDigits(date.getHours() + 1)}:${padToTwoDigits(date.getMinutes())}`;
+            const formattedDate = `${padToTwoDigits(date.getDate())}.${padToTwoDigits(date.getMonth() + 1)}.${date.getFullYear()} ${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}:${padToTwoDigits(date.getSeconds())}`;
+
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const fromtoElement = document.querySelector('.fromto');
+                const confirmedatElement = document.querySelector('.confirmedat');
+
+                if (fromtoElement) {
+                    fromtoElement.textContent = `Plezanje (${hourFrom} - ${hourTo})`;
+                }
+
+                if (confirmedatElement) {
+                    confirmedatElement.textContent = formattedDate;
+                }
+
+                const queryString = new URLSearchParams(window.location.search);
+                if (queryString.has('name')) {
+                    document.querySelector('.name').textContent = queryString.get('name');
+                }
+            });
+        </script>
+    </head>
+    <body>
+        <div>
+            <img src="sc.jpg"></img>
+        </div>
+        <div class="name">Nace Tavčer</div>
+        <div class="fromto">Plezanje (15:08 - 16:08)</div>
+        <div class="confirmedat">26.11.2026 15:08:44</div>
+        <div class="bottom-image">
+            <img src="scbottom.png"></img>
+        </div>
+    </body>
+</html>

@@ -17,7 +17,7 @@
                 height: auto;
             }
             div.name {
-                position: absolute;
+                position: fixed;
                 width: 100%;
                 top: 200px;
                 text-align: center;
@@ -26,7 +26,7 @@
                 font-family: "Roboto", sans-serif;
             }
             div.fromto {
-                position: absolute;
+                position: fixed;
                 width: 100%;
                 top: 945px;
                 text-align: center;
@@ -36,7 +36,7 @@
                 font-weight: bold;
             }
             div.confirmedat {
-                position: absolute;
+                position: fixed;
                 width: 100%;
                 top: 1280px;
                 text-align: center;
@@ -45,8 +45,13 @@
                 font-family: "Roboto", sans-serif;
                 font-weight: bold;
             }
+            div.top-image {
+                position: fixed;
+                width: 100%;
+                top: 0;
+            }
             div.bottom-image {
-                position: absolute;
+                position: fixed;
                 width: 100%;
                 bottom: 0;
             }
@@ -85,7 +90,7 @@
         </script>
     </head>
     <body>
-        <div>
+        <div class="top-image">
             <img src="sc.jpg"></img>
         </div>
         <div class="name">Nace Tavčer</div>

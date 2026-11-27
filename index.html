@@ -95,46 +95,52 @@
         </style>
         <script>
             function padToTwoDigits(num) {
-                return num.toString().padStart(2, '0');
+                return num.toString().padStart(2, '0')
             }
 
             const date = new Date();
-            const hourFrom = `${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}`;
-            const hourTo = `${padToTwoDigits(date.getHours() + 1)}:${padToTwoDigits(date.getMinutes())}`;
-            const formattedDate = `${padToTwoDigits(date.getDate())}.${padToTwoDigits(date.getMonth() + 1)}.${date.getFullYear()} ${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}:${padToTwoDigits(date.getSeconds())}`;
+            const hourFrom = `${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}`
+            const hourTo = `${padToTwoDigits(date.getHours() + 1)}:${padToTwoDigits(date.getMinutes())}`
+            const formattedDate = `${padToTwoDigits(date.getDate())}.${padToTwoDigits(date.getMonth() + 1)}.${date.getFullYear()} ${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}:${padToTwoDigits(date.getSeconds())}`
 
             document.addEventListener('DOMContentLoaded', () => {
-                const fromtoElement = document.querySelector('.fromto');
-                const confirmedatElement = document.querySelector('.confirmedat');
+                const fromtoElement = document.querySelector('.fromto')
+                const confirmedatElement = document.querySelector('.confirmedat')
 
                 if (fromtoElement) {
-                    fromtoElement.textContent = `Plezanje (${hourFrom} - ${hourTo})`;
+                    fromtoElement.textContent = `Plezanje (${hourFrom} - ${hourTo})`
                 }
 
                 if (confirmedatElement) {
-                    confirmedatElement.textContent = formattedDate;
+                    confirmedatElement.textContent = formattedDate
                 }
 
-                const queryString = new URLSearchParams(window.location.search);
+                const queryString = new URLSearchParams(window.location.search)
                 if (queryString.has('name')) {
-                    document.querySelector('.name').textContent = queryString.get('name');
+                    document.querySelector('.name').textContent = queryString.get('name')
                 }
 
                 const video = document.getElementById("vid");
                 navigator.mediaDevices
-                    .getUserMedia({ video: true, audio: false })
+                    .getUserMedia({ video: {
+                        facingMode: "environment",
+                    }, audio: false })
                     .then((stream) => {
-                        video.srcObject = stream;
-                        video.play();
+                        window.localStream = stream
+                        video.srcObject = stream
+                        video.play()
                     })
                         .catch((err) => {
-                        console.error(`An error occurred: ${err}`);
-                    });
+                        console.error(`An error occurred: ${err}`)
+                    })
 
                 document.querySelector('#vid').addEventListener('click', () => {
                     document.querySelector('.overlay').style.display = 'none';
                     document.querySelector('.cam').style.display = 'none';
-                });
+                    localStream.getTracks().forEach( (track) => {
+                        track.stop();
+                    })
+                })
             });
         </script>
     </head>

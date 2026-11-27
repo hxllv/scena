@@ -58,6 +58,40 @@
             div.scroll {
                 min-height: 200vh;
             }
+            div.overlay {
+                position: fixed;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                z-index: 88;
+                background-color: rgba(0,0,0,0.5);
+            }
+            div.cam {
+                position: fixed;
+                width: 100%;
+                height: calc(100% - 100px);
+                top: 100px;
+                left: 0;
+                z-index: 99;
+                background-color: white;
+                border-radius: 50px 50px 0 0;
+            }
+            div.cam img {
+                width: calc(100% - 10em);
+                padding-left: 5em;
+                padding-right: 5em;
+                padding-top: 1em;
+            }
+            div.cam video {
+                padding-left: 5em;
+                padding-right: 5em;
+                padding-top: 5em;
+                padding-bottom: 5em;
+                width: calc(100% - 10em);
+                height: calc(80% - 10em);
+                object-fit: cover;
+            }
         </style>
         <script>
             function padToTwoDigits(num) {
@@ -68,7 +102,6 @@
             const hourFrom = `${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}`;
             const hourTo = `${padToTwoDigits(date.getHours() + 1)}:${padToTwoDigits(date.getMinutes())}`;
             const formattedDate = `${padToTwoDigits(date.getDate())}.${padToTwoDigits(date.getMonth() + 1)}.${date.getFullYear()} ${padToTwoDigits(date.getHours())}:${padToTwoDigits(date.getMinutes())}:${padToTwoDigits(date.getSeconds())}`;
-
 
             document.addEventListener('DOMContentLoaded', () => {
                 const fromtoElement = document.querySelector('.fromto');
@@ -86,10 +119,31 @@
                 if (queryString.has('name')) {
                     document.querySelector('.name').textContent = queryString.get('name');
                 }
+
+                const video = document.getElementById("vid");
+                navigator.mediaDevices
+                    .getUserMedia({ video: true, audio: false })
+                    .then((stream) => {
+                        video.srcObject = stream;
+                        video.play();
+                    })
+                        .catch((err) => {
+                        console.error(`An error occurred: ${err}`);
+                    });
+
+                document.querySelector('#vid').addEventListener('click', () => {
+                    document.querySelector('.overlay').style.display = 'none';
+                    document.querySelector('.cam').style.display = 'none';
+                });
             });
         </script>
     </head>
     <body>
+        <div class="overlay"></div>
+        <div class="cam">
+            <img src="cam.png">
+            <video id="vid"></video>
+        </div>
         <div class="top-image">
             <img src="sc.jpg"></img>
         </div>
